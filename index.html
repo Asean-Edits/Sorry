@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bestie Apology — For Cutie Madam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        velvet: '#14081A',
+                        plum: '#240E2C',
+                        roseGold: '#F4B8C4',
+                        goldSoft: '#F5D08A',
+                        goldDeep: '#C8963E',
+                        amberWarm: '#FFBE73',
+                        pearl: '#FFF8FA',
+                        violetSoft: '#B99AFF',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 5.5rem;
+        }
+        section[id] {
+            scroll-margin-top: 5.5rem;
+        }
+        body {
+            background: radial-gradient(circle at 20% 10%, #2C1037 0%, #14081A 55%, #0B040F 100%);
+            color: #FFF8FA;
+            overflow-x: clip;
+            min-height: 100dvh;
+        }
+        :focus-visible {
+            outline: 2px solid #F5D08A;
+            outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .aurora, .eq-bar, .animate-pulse { animation: none !important; }
+            .flip-inner, .coupon-card, .coupon-stamp, #toast { transition: none !important; }
+        }
+
+        /* Ambient Aurora Blobs */
+        .aurora {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(95px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.42;
+            animation: drift 16s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+        .aurora-1 {
+            width: 340px;
+            height: 340px;
+            top: -80px;
+            left: -70px;
+            background: #9D3B67;
+        }
+        .aurora-2 {
+            width: 380px;
+            height: 380px;
+            bottom: -100px;
+            right: -80px;
+            background: #5B3FA6;
+            animation-delay: -6s;
+        }
+        .aurora-3 {
+            width: 260px;
+            height: 260px;
+            top: 42%;
+            left: 55%;
+            background: #C8963E;
+            opacity: 0.18;
+            animation-delay: -11s;
+        }
+        @media (max-width: 640px) {
+            .aurora-3 {
+                left: 35%;
+                width: 200px;
+                height: 200px;
+            }
+        }
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, -28px) scale(1.12); }
+        }
+
+        /* Glassmorphism Luxe Cards */
+        .luxe-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.025));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(245, 208, 138, 0.24);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Wax Seal Envelope */
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #FF6B8B, #A41E3E 70%, #6B0F26);
+            box-shadow: 0 10px 25px rgba(164, 30, 62, 0.55), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .wax-seal:hover {
+            transform: scale(1.07);
+            box-shadow: 0 14px 32px rgba(255, 107, 139, 0.65);
+        }
+
+        /* 3D Flip Cards */
+        .flip-perspective {
+            perspective: 1100px;
+            min-height: 12.5rem;
+        }
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 12.5rem;
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .flip-card.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            overflow-y: auto;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transform: rotateX(0deg);
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Coupon Card Stamp */
+        .coupon-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .coupon-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(245, 208, 138, 0.7);
+        }
+        .coupon-stamp {
+            opacity: 0;
+            transform: rotate(-18deg) scale(1.6);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+        .coupon-card.redeemed .coupon-stamp {
+            opacity: 1;
+            transform: rotate(-14deg) scale(1);
+        }
+        .coupon-card.redeemed {
+            border-color: rgba(255, 190, 115, 0.75);
+            background: linear-gradient(145deg, rgba(255, 190, 115, 0.14), rgba(255, 255, 255, 0.03));
+        }
+
+        /* Equalizer Bars */
+        .eq-bar {
+            width: 3px;
+            border-radius: 999px;
+            background: #F5D08A;
+            animation: eqPulse 1.1s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+        .eq-paused .eq-bar {
+            animation: none;
+            height: 5px !important;
+            opacity: 0.5;
+        }
+        @keyframes eqPulse {
+            0%, 100% { height: 6px; }
+            50% { height: 18px; }
+        }
+
+        /* Ticket Perforated Notches */
+        .ticket-divider {
+            position: relative;
+            border-top: 1px dashed rgba(245, 208, 138, 0.38);
+        }
+        .ticket-divider::before,
+        .ticket-divider::after {
+            content: "";
+            position: absolute;
+            top: -11px;
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: #14081A;
+            border: 1px solid rgba(245, 208, 138, 0.35);
+        }
+        .ticket-divider::before { left: -12px; }
+        .ticket-divider::after { right: -12px; }
+
+        /* Custom Scrollbar for Chat Feed */
+        #chat-feed::-webkit-scrollbar {
+            width: 6px;
+        }
+        #chat-feed::-webkit-scrollbar-thumb {
+            background: rgba(245, 208, 138, 0.35);
+            border-radius: 9999px;
+        }
+
+        /* Toast Banner */
+        #toast {
+            bottom: max(1.5rem, env(safe-area-inset-bottom));
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-goldSoft/30 selection:text-pearl">
+    <!-- Ambient Background Glows -->
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+
+    <!-- Interactive Bokeh & Petal Canvases -->
+    <canvas id="bg-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+    <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+    <!-- Toast Notification -->
+    <div id="toast"
+        class="fixed left-1/2 -translate-x-1/2 z-50 max-w-[92vw] px-5 py-2.5 rounded-full bg-plum/95 border border-goldSoft/50 text-pearl text-xs sm:text-sm font-medium shadow-2xl opacity-0 translate-y-6 pointer-events-none text-center">
+        Message
+    </div>
+
+    <main id="top" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+        <!-- 1. HERO HEADER -->
+        <div class="text-center space-y-5 pt-2">
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-goldSoft/35 text-[11px] font-semibold uppercase tracking-[0.2em] text-goldSoft">
+                    <span>Bestie Emergency Broadcast</span>
+                </div>
+                <button id="music-toggle-btn" type="button" aria-label="Toggle theme music" aria-pressed="false"
+                    class="shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-plum/90 border border-goldSoft/45 text-pearl text-xs font-semibold shadow-lg hover:border-goldSoft transition-all active:scale-95">
+                    <span id="eq-indicator" class="flex items-end gap-[2.5px] h-4 eq-paused">
+                        <span class="eq-bar h-2"></span>
+                        <span class="eq-bar h-4"></span>
+                        <span class="eq-bar h-3"></span>
+                        <span class="eq-bar h-2"></span>
+                    </span>
+                    <span id="music-label">Unmute Theme</span>
+                </button>
+            </div>
+            <h1 class="font-serif font-bold text-4xl sm:text-6xl leading-tight tracking-tight text-pearl">
+                Sorry, <span class="text-transparent bg-clip-text bg-gradient-to-r from-roseGold via-goldSoft to-amberWarm">Cutie Madam</span>
+            </h1>
+            <p class="max-w-xl mx-auto text-sm sm:text-base text-roseGold/85 leading-relaxed">
+                I promised we’d go out last evening, got pulled into work, and completely dropped the ball. Zero excuses—only genuine bestie regret, snacks on me, and a formal apology.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a href="#letter-section"
+                    class="px-6 py-3 rounded-full bg-gradient-to-r from-goldDeep via-goldSoft to-amberWarm text-[#1A0B1E] font-bold text-sm shadow-lg hover:brightness-105 transition-all active:scale-95">
+                    Break the Wax Seal ✉️
+                </a>
+                <a href="#pass-section"
+                    class="px-6 py-3 rounded-full bg-white/10 border border-goldSoft/40 text-pearl font-semibold text-sm hover:bg-white/15 transition-all active:scale-95">
+                    Claim Hangout Pass 🎟️
+                </a>
+            </div>
+        </div>
+
+        <!-- 2. WAX-SEALED APOLOGY LETTER -->
+        <section id="letter-section" class="luxe-card rounded-3xl p-6 sm:p-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-goldSoft font-semibold">Official Note</p>
+                    <h2 class="font-serif font-bold text-2xl sm:text-3xl text-pearl mt-1">Read My Apology</h2>
+                </div>
+                <button id="seal-toggle-btn" type="button" aria-expanded="false" aria-controls="letter-content"
+                    class="self-start sm:self-auto inline-flex items-center gap-3 px-4 py-2.5 rounded-full bg-white/5 border border-goldSoft/40 hover:bg-white/10 transition-all active:scale-95">
+                    <span class="wax-seal w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-pearl">★</span>
+                    <span id="seal-btn-text" class="text-xs font-semibold text-goldSoft">Open Envelope</span>
+                </button>
+            </div>
+
+            <div id="letter-content" class="hidden pt-6 space-y-4 text-sm sm:text-base text-roseGold/90 leading-relaxed">
+                <p>Hey Cutie Madam,</p>
+                <p>
+                    You had every right to be angry. When a best friend says <em>“let’s go out this evening,”</em> you don’t disappear behind a screen and leave them hanging. Work was loud, my timing was terrible, and my priorities were way off.
+                </p>
+                <p>
+                    Good friendships are rare, and I genuinely value our laughs, our random debates, and your chaotic energy. Today, the laptop stays shut, notifications go on silent, and the outing is 100% yours to design.
+                </p>
+                <p class="font-serif italic text-goldSoft pt-1">
+                    — Your guilty (but reformed) bestie
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. 3D FLIP CARDS -->
+        <section class="space-y-4">
+            <div class="text-center">
+                <p class="text-[11px] uppercase tracking-[0.2em] text-goldSoft font-semibold">Tap to Flip</p>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-pearl mt-1">Why You’re Unreplaceable</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="flip-card flip-perspective cursor-pointer h-44" tabindex="0">
+                    <div class="flip-inner w-full h-full">
+                        <div class="flip-face luxe-card rounded-2xl p-5 flex flex-col items-center justify-center text-center h-full">
+                            <span class="text-3xl mb-2">🎭</span>
+                            <h3 class="font-serif font-bold text-lg text-pearl">Elite Roast Game</h3>
+                            <p class="text-xs text-roseGold/70 mt-1">Tap to reveal</p>
+                        </div>
+                        <div class="flip-face flip-back luxe-card rounded-2xl p-5 flex flex-col items-center justify-center text-center h-full border-goldSoft/60">
+                            <p class="text-xs sm:text-sm text-pearl leading-relaxed">
+                                Nobody humbles my ego faster or funnier than you. Even your angry glare is iconic.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card flip-perspective cursor-pointer h-44" tabindex="0">
+                    <div class="flip-inner w-full h-full">
+                        <div class="flip-face luxe-card rounded-2xl p-5 flex flex-col items-center justify-center text-center h-full">
+                            <span class="text-3xl mb-2">🧋</span>
+                            <h3 class="font-serif font-bold text-lg text-pearl">Snack Compass</h3>
+                            <p class="text-xs text-roseGold/70 mt-1">Tap to reveal</p>
+                        </div>
+                        <div class="flip-face flip-back luxe-card rounded-2xl p-5 flex flex-col items-center justify-center text-center h-full border-goldSoft/60">
+                            <p class="text-xs sm:text-sm text-pearl leading-relaxed">
+                                You always pick the best street food, cafés, and dessert stops without missing once.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card flip-perspective cursor-pointer h-44" tabindex="0">
+                    <div class="flip-inner w-full h-full">
+                        <div class="flip-face luxe-card rounded-2xl p-5 flex flex-col items-center justify-center text-center h-full">
+                            <span class="text-3xl mb-2">🛡️</span>
+                            <h3 class="font-serif font-bold text-lg text-pearl">Day-One Loyalty</h3>
+                            <p class="text-xs text-roseGold/70 mt-1">Tap to reveal</p>
+                        </div>
+                        <div class="flip-face flip-back luxe-card rounded-2xl p-5 flex flex-col items-center justify-center text-center h-full border-goldSoft/60">
+                            <p class="text-xs sm:text-sm text-pearl leading-relaxed">
+                                Real ones don’t get replaced by deadlines. I owe you a proper make-up evening.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. VIRTUAL BESTIE REACTION BAR -->
+        <section class="luxe-card rounded-3xl p-6 sm:p-8 text-center space-y-5">
+            <div>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-goldSoft font-semibold">Peace Offerings</p>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-pearl mt-1">Send a Bestie Reaction</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" data-msg="Fist bump accepted! 🤝"
+                    class="reaction-btn flex items-center justify-between px-5 py-3.5 rounded-2xl bg-white/5 border border-roseGold/30 hover:border-goldSoft/70 transition-all active:scale-95">
+                    <span class="flex items-center gap-2.5 text-sm font-semibold text-pearl">
+                        <span>🤝</span><span>Fist Bump</span>
+                    </span>
+                    <span class="reaction-count px-2.5 py-0.5 rounded-full bg-goldSoft/20 text-goldSoft text-xs font-bold">0</span>
+                </button>
+
+                <button type="button" data-msg="High five—almost forgiven! 🙌"
+                    class="reaction-btn flex items-center justify-between px-5 py-3.5 rounded-2xl bg-white/5 border border-roseGold/30 hover:border-goldSoft/70 transition-all active:scale-95">
+                    <span class="flex items-center gap-2.5 text-sm font-semibold text-pearl">
+                        <span>🙌</span><span>High Five</span>
+                    </span>
+                    <span class="reaction-count px-2.5 py-0.5 rounded-full bg-goldSoft/20 text-goldSoft text-xs font-bold">0</span>
+                </button>
+
+                <button type="button" data-msg="Peace coffee ordered! ☕"
+                    class="reaction-btn flex items-center justify-between px-5 py-3.5 rounded-2xl bg-white/5 border border-roseGold/30 hover:border-goldSoft/70 transition-all active:scale-95">
+                    <span class="flex items-center gap-2.5 text-sm font-semibold text-pearl">
+                        <span>☕</span><span>Peace Coffee</span>
+                    </span>
+                    <span class="reaction-count px-2.5 py-0.5 rounded-full bg-goldSoft/20 text-goldSoft text-xs font-bold">0</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. REDEEMABLE BESTIE FAVOR COUPONS -->
+        <section class="space-y-4">
+            <div class="text-center">
+                <p class="text-[11px] uppercase tracking-[0.2em] text-goldSoft font-semibold">Tap to Stamp</p>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-pearl mt-1">Bestie Favor Coupons</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="coupon-card luxe-card rounded-2xl p-5 cursor-pointer">
+                    <div class="coupon-stamp absolute top-3 right-3 px-3 py-1 rounded-md border-2 border-amberWarm text-amberWarm font-extrabold text-xs tracking-widest uppercase">
+                        REDEEMED ✓
+                    </div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-goldSoft font-bold">Coupon #01</p>
+                    <h3 class="font-serif font-bold text-lg text-pearl mt-1">One Free Dessert &amp; Coffee</h3>
+                    <p class="text-xs text-roseGold/75 mt-1">No price limit within reason. Zero complaining.</p>
+                </div>
+
+                <div class="coupon-card luxe-card rounded-2xl p-5 cursor-pointer">
+                    <div class="coupon-stamp absolute top-3 right-3 px-3 py-1 rounded-md border-2 border-amberWarm text-amberWarm font-extrabold text-xs tracking-widest uppercase">
+                        REDEEMED ✓
+                    </div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-goldSoft font-bold">Coupon #02</p>
+                    <h3 class="font-serif font-bold text-lg text-pearl mt-1">Veto Power for One Evening</h3>
+                    <p class="text-xs text-roseGold/75 mt-1">You pick the spot, the music, and the route.</p>
+                </div>
+
+                <div class="coupon-card luxe-card rounded-2xl p-5 cursor-pointer">
+                    <div class="coupon-stamp absolute top-3 right-3 px-3 py-1 rounded-md border-2 border-amberWarm text-amberWarm font-extrabold text-xs tracking-widest uppercase">
+                        REDEEMED ✓
+                    </div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-goldSoft font-bold">Coupon #03</p>
+                    <h3 class="font-serif font-bold text-lg text-pearl mt-1">Immunity From One Roast</h3>
+                    <p class="text-xs text-roseGold/75 mt-1">I have to take your joke without clapping back.</p>
+                </div>
+
+                <div class="coupon-card luxe-card rounded-2xl p-5 cursor-pointer">
+                    <div class="coupon-stamp absolute top-3 right-3 px-3 py-1 rounded-md border-2 border-amberWarm text-amberWarm font-extrabold text-xs tracking-widest uppercase">
+                        REDEEMED ✓
+                    </div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-goldSoft font-bold">Coupon #04</p>
+                    <h3 class="font-serif font-bold text-lg text-pearl mt-1">Priority Reply Guarantee</h3>
+                    <p class="text-xs text-roseGold/75 mt-1">No disappearing acts during hangout plans.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. HOLD-TO-SEAL BESTIE PACT RING -->
+        <section class="luxe-card rounded-3xl p-6 sm:p-8 text-center space-y-4">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-goldSoft font-semibold">Friendship Seal</p>
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl text-pearl">Hold to Seal the Bestie Pact</h2>
+            <p class="text-xs sm:text-sm text-roseGold/80 max-w-md mx-auto">
+                Press and hold the ring for 2 seconds to lock in the make-up truce.
+            </p>
+            <div class="flex flex-col items-center gap-3 pt-2">
+                <button id="pact-hold-btn" type="button"
+                    class="relative w-28 h-28 rounded-full flex items-center justify-center select-none touch-none active:scale-95 transition-transform">
+                    <svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.14)" stroke-width="7" fill="rgba(20,8,26,0.7)" />
+                        <circle id="pact-ring" cx="50" cy="50" r="42" stroke="#F5D08A" stroke-width="7" fill="none"
+                            stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" />
+                    </svg>
+                    <span id="pact-label" class="absolute text-xs font-bold text-pearl px-2">HOLD</span>
+                </button>
+                <p id="pact-status" class="text-xs text-goldSoft min-h-[1.25rem]"></p>
+            </div>
+        </section>
+
+        <!-- 7. FORGIVENESS METER GAME -->
+        <section class="luxe-card rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-goldSoft font-semibold">Interactive Check</p>
+                    <h2 class="font-serif font-bold text-2xl sm:text-3xl text-pearl mt-1">Forgiveness Meter</h2>
+                </div>
+                <span id="meter-value" class="text-2xl font-serif font-bold text-goldSoft">15%</span>
+            </div>
+            <input id="forgiveness-slider" type="range" min="0" max="100" value="15"
+                class="w-full accent-amber-300 cursor-pointer">
+            <p id="meter-caption" class="text-xs sm:text-sm text-roseGold/85">
+                Still warming up—totally fair after last evening.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button id="forgive-yes-btn" type="button"
+                    class="px-5 py-2.5 rounded-full bg-gradient-to-r from-goldDeep to-goldSoft text-[#1A0B1E] font-bold text-xs shadow-lg hover:brightness-105 transition-all active:scale-95">
+                    Fine, You’re Forgiven ✨
+                </button>
+                <div class="relative inline-block">
+                    <button id="still-mad-btn" type="button"
+                        class="px-5 py-2.5 rounded-full bg-white/10 border border-roseGold/40 text-pearl font-semibold text-xs transition-transform">
+                        Still Angry 😤
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. OFFICIAL VIP BESTIE HANGOUT PASS -->
+        <section id="pass-section" class="space-y-5">
+            <div class="text-center">
+                <p class="text-[11px] uppercase tracking-[0.2em] text-goldSoft font-semibold">Customize &amp; Approve</p>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-pearl mt-1">Official Bestie Hangout Pass</h2>
+            </div>
+
+            <!-- Controls -->
+            <div class="luxe-card rounded-3xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-goldSoft font-semibold mb-2">Pick Activity</label>
+                    <div id="activity-pills" class="flex flex-wrap gap-2">
+                        <button type="button" data-activity="Evening Street Food Walk 🌮"
+                            class="activity-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-goldSoft text-[#1A0B1E]">Street Food</button>
+                        <button type="button" data-activity="Cozy Café &amp; Board Games ☕"
+                            class="activity-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-pearl border border-white/15">Café Hangout</button>
+                        <button type="button" data-activity="Sunset Drive &amp; Ice Cream 🌅"
+                            class="activity-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-pearl border border-white/15">Sunset Drive</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-goldSoft font-semibold mb-2">Pick Time</label>
+                    <div id="time-pills" class="flex flex-wrap gap-2">
+                        <button type="button" data-time="This Evening (5:30 PM)"
+                            class="time-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-goldSoft text-[#1A0B1E]">5:30 PM</button>
+                        <button type="button" data-time="Golden Hour (6:45 PM)"
+                            class="time-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-pearl border border-white/15">6:45 PM</button>
+                        <button type="button" data-time="Night Out (8:00 PM)"
+                            class="time-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-pearl border border-white/15">8:00 PM</button>
+                    </div>
+                </div>
+
+                <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center gap-3">
+                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-pearl cursor-pointer">
+                        <input id="treat-checkbox" type="checkbox" checked class="w-4 h-4 accent-amber-300 rounded">
+                        <span>Food treat 100% on me</span>
+                    </label>
+                    <input id="bestie-note-input" type="text" maxlength="120" placeholder="Add a rule or snack demand for the pass..."
+                        class="flex-1 px-3.5 py-2 rounded-xl bg-black/35 border border-roseGold/30 text-pearl placeholder-roseGold/45 text-xs focus:outline-none focus:border-goldSoft">
+                </div>
+            </div>
+
+            <!-- Ticket Card -->
+            <div class="luxe-card rounded-3xl overflow-hidden border-goldSoft/45">
+                <div class="px-6 sm:px-8 pt-6 pb-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-goldSoft">VIP Bestie Pass</span>
+                        <span id="pass-treat-status" class="text-xs font-semibold text-amberWarm">Food Treat on Me ✓</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-wider text-roseGold/65">Activity</p>
+                            <p id="pass-activity" class="font-semibold text-pearl">Evening Street Food Walk 🌮</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] uppercase tracking-wider text-roseGold/65">Scheduled Time</p>
+                            <p id="pass-time" class="font-semibold text-pearl">This Evening (5:30 PM)</p>
+                        </div>
+                    </div>
+                    <p id="pass-note" class="text-xs italic text-roseGold/85">
+                        “Laptop closed, phone on silent, zero work talk allowed.”
+                    </p>
+
+                    <!-- Live Signature Pad inside the Pass -->
+                    <div class="rounded-xl bg-black/25 border border-goldSoft/35 p-3.5">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span id="pass-status" class="text-[10px] font-bold uppercase tracking-wider text-goldSoft">
+                                Status: Awaiting Cutie Madam's Signature
+                            </span>
+                            <button id="clear-sig-btn" type="button" class="text-[10px] font-semibold text-roseGold hover:text-white underline transition-colors">
+                                Clear Signature
+                            </button>
+                        </div>
+                        <canvas id="sig-canvas" class="w-full h-24 rounded-lg bg-white/5 border border-dashed border-goldSoft/45 touch-none cursor-crosshair block"></canvas>
+                        <p id="pass-saved-at" class="text-[10px] text-roseGold/70 mt-1.5">
+                            Draw your signature above, then tap "Approve &amp; Save Pass".
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ticket-divider"></div>
+
+                <!-- Pass Footer with QR, Barcode & Action Buttons -->
+                <div class="px-6 sm:px-8 py-5 flex flex-col gap-4 bg-black/20">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <button id="qr-inspect-btn" type="button" title="Inspect QR & Barcode payload"
+                                class="shrink-0 p-1.5 rounded-xl bg-pearl border border-goldSoft/70 shadow-md hover:scale-105 transition-transform active:scale-95">
+                                <canvas id="qr-canvas" width="76" height="76" class="block rounded-md"></canvas>
+                            </button>
+                            <div class="min-w-0">
+                                <canvas id="barcode-canvas" class="block w-48 max-w-full h-8 rounded-sm mb-1.5"></canvas>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <p id="pass-code-label" class="text-[10px] tracking-[0.2em] text-goldSoft/90 font-bold">PASS #BESTIE-2026-VIP</p>
+                                    <span id="pass-verify-pill" class="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-white/10 border border-goldSoft/30 text-roseGold">
+                                        Pending
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button id="approve-pass-btn" type="button"
+                                class="px-5 py-2.5 rounded-full bg-gradient-to-r from-amberWarm to-goldSoft text-[#200E1B] font-bold text-xs shadow-lg hover:brightness-105 transition-all active:scale-95">
+                                Approve &amp; Save Pass ✅
+                            </button>
+                            <button id="save-pass-btn" type="button"
+                                class="px-4 py-2.5 rounded-full bg-white/10 border border-goldSoft/40 text-pearl font-semibold text-xs hover:bg-white/15 transition-all active:scale-95">
+                                Copy Summary 📋
+                            </button>
+                            <button id="whatsapp-pass-btn" type="button"
+                                class="px-4 py-2.5 rounded-full bg-[#25D366]/20 border border-[#25D366]/60 text-[#A7F3D0] font-semibold text-xs hover:bg-[#25D366]/30 transition-all active:scale-95">
+                                Send via WhatsApp 💬
+                            </button>
+                            <button id="ig-pass-btn" type="button"
+                                class="px-4 py-2.5 rounded-full bg-gradient-to-r from-[#F58529]/25 via-[#DD2A7B]/25 to-[#8134AF]/25 border border-roseGold/50 text-pearl font-semibold text-xs hover:brightness-110 transition-all active:scale-95">
+                                Copy + IG DM 📸
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Inline QR/Barcode Payload Inspector -->
+                    <div id="code-inspector" class="hidden rounded-2xl bg-black/40 border border-goldSoft/35 p-3.5 text-xs space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-goldSoft uppercase tracking-wider text-[10px]">Encoded Pass Payload</span>
+                            <button id="close-inspector-btn" type="button" class="text-[11px] text-roseGold hover:text-white underline">Close</button>
+                        </div>
+                        <pre id="code-payload-text" class="text-[11px] text-pearl/90 whitespace-pre-wrap break-all font-mono bg-black/30 p-2.5 rounded-xl border border-white/10"></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. LIVE TWO-WAY MESSAGE & REPLY BOX -->
+        <section id="chat-section" class="py-6 sm:py-10">
+            <div class="luxe-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="inline-block px-3 py-0.5 rounded-full bg-white/5 border border-goldSoft/30 text-[10px] font-semibold uppercase tracking-[0.18em] text-goldSoft">
+                                Live Thread
+                            </span>
+                            <span id="sync-status-badge" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white/5 border border-white/15 text-roseGold/80">
+                                Connecting…
+                            </span>
+                            <span id="unread-badge" class="hidden text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amberWarm text-[#1A0B1E] animate-pulse">
+                                New Message!
+                            </span>
+                        </div>
+                        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-pearl">
+                            Leave a Message for Me
+                        </h2>
+                    </div>
+
+                    <button id="host-mode-btn" type="button" aria-pressed="false"
+                        class="px-3.5 py-2 rounded-full bg-white/5 border border-roseGold/30 text-[11px] font-semibold text-roseGold hover:border-goldSoft/60 hover:text-pearl transition-all active:scale-95">
+                        🔒 Host / Reply Mode
+                    </button>
+                </div>
+
+                <!-- Optional inline PIN drawer -->
+                <div id="host-pin-drawer" class="hidden mb-4 p-3.5 rounded-2xl bg-black/35 border border-goldSoft/30 flex flex-wrap items-center gap-2.5">
+                    <span class="text-xs text-roseGold/90">Enter Host PIN (default <strong class="text-goldSoft">1234</strong>):</span>
+                    <input id="host-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="PIN"
+                        class="w-24 px-3 py-1.5 rounded-lg bg-black/40 border border-roseGold/30 text-pearl text-xs focus:outline-none focus:border-goldSoft">
+                    <button id="host-pin-confirm" type="button"
+                        class="px-3.5 py-1.5 rounded-lg bg-goldSoft text-[#1A0B1E] font-bold text-xs hover:brightness-105">
+                        Unlock
+                    </button>
+                    <button id="host-pin-cancel" type="button" class="text-xs text-roseGold/70 hover:text-white px-2">
+                        Cancel
+                    </button>
+                </div>
+
+                <!-- Chat messages feed -->
+                <div id="chat-feed" class="rounded-2xl bg-black/25 border border-white/10 p-4 max-h-72 overflow-y-auto space-y-3 mb-4">
+                    <p class="text-xs text-roseGold/65 text-center py-6">
+                        No messages yet. Drop a note, a roast, or your snack demand below!
+                    </p>
+                </div>
+
+                <!-- Composer -->
+                <form id="chat-form" class="flex flex-col sm:flex-row gap-2.5">
+                    <div class="flex-1 relative">
+                        <span id="sender-badge" class="absolute -top-2.5 left-3 px-2 py-0.5 rounded-full bg-plum border border-goldSoft/40 text-[9px] font-bold text-goldSoft uppercase tracking-wider">
+                            Posting as Cutie Madam
+                        </span>
+                        <input id="chat-input" type="text" maxlength="280" placeholder="Type your message here..."
+                            class="w-full px-4 py-3.5 rounded-xl bg-black/35 border border-roseGold/30 text-pearl placeholder-roseGold/45 text-sm focus:outline-none focus:border-goldSoft transition-colors">
+                    </div>
+                    <button id="chat-send-btn" type="submit"
+                        class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-goldDeep via-goldSoft to-roseGold text-[#1A0B1E] font-bold text-sm shadow-lg hover:brightness-105 transition-all active:scale-95 shrink-0">
+                        Send 🚀
+                    </button>
+                    <button id="chat-wa-btn" type="button"
+                        class="px-5 py-3.5 rounded-xl bg-[#25D366]/20 border border-[#25D366]/60 text-[#A7F3D0] font-bold text-sm hover:bg-[#25D366]/30 transition-all active:scale-95 shrink-0">
+                        Ping WA 💬
+                    </button>
+                    <button id="chat-ig-btn" type="button"
+                        class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#F58529]/25 via-[#DD2A7B]/25 to-[#8134AF]/25 border border-roseGold/50 text-pearl font-bold text-sm hover:brightness-110 transition-all active:scale-95 shrink-0">
+                        Notify IG 📸
+                    </button>
+                </form>
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-roseGold/75">
+                    <span>Host: <strong class="text-pearl">@viv_coding_ek</strong> · Bestie: <strong class="text-goldSoft">@lillyy_lluuv</strong> · <span class="text-roseGold/60">IG DMs cannot pre-fill text via URL; copy + DM opens the thread.</span></span>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a data-link-type="ig-dm" href="https://ig.me/m/viv_coding_ek" target="_blank" rel="noopener noreferrer" class="underline hover:text-goldSoft">DM @viv_coding_ek</a>
+                        <a data-link-type="ig-profile" href="https://instagram.com/viv_coding_ek" target="_blank" rel="noopener noreferrer" class="underline hover:text-goldSoft">Profile</a>
+                        <a data-link-type="ig-bestie" href="https://instagram.com/lillyy_lluuv" target="_blank" rel="noopener noreferrer" class="underline hover:text-goldSoft">@lillyy_lluuv</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center pt-6 pb-8 text-xs text-roseGold/65">
+            Coded with genuine regret, zero excuses, and maximum bestie respect for <span class="text-goldSoft">@lillyy_lluuv</span> by <span class="text-pearl">@viv_coding_ek</span> ✨
+        </footer>
+    </main>
+
+    <!-- Main Interactive App Script -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const APP_CONFIG = {
+            whatsappNumber: '919559419553',
+            hostHandle: 'viv_coding_ek',
+            bestieHandle: 'lillyy_lluuv',
+            hostPin: '1234',
+            notifyWebhookUrl: '', // Optional: connect a backend/Make/Zapier webhook for automated IG Messaging API alerts
+            requestTimeoutMs: 6500
+        };
+
+        const Links = {
+            whatsapp(text) {
+                const digits = String(APP_CONFIG.whatsappNumber || '').replace(/\D/g, '');
+                const query = text ? `?text=${encodeURIComponent(text)}` : '';
+                return digits ? `https://wa.me/${digits}${query}` : `https://wa.me/${query}`;
+            },
+            instagramProfile(handle) {
+                return `https://instagram.com/${encodeURIComponent(handle)}/`;
+            },
+            instagramDm(handle) {
+                return `https://ig.me/m/${encodeURIComponent(handle)}`;
+            }
+        };
+
+        function openExternal(url, toastText) {
+            const win = window.open(url, '_blank', 'noopener,noreferrer');
+            if (!win) {
+                showToast('Popup blocked—use the copied summary or direct link.');
+                return;
+            }
+            if (toastText) showToast(toastText);
+        }
+
+        function copyToClipboard(text, successMsg, fallbackMsg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(
+                    () => showToast(successMsg),
+                    () => fallbackCopy(text, successMsg, fallbackMsg)
+                );
+                return;
+            }
+            fallbackCopy(text, successMsg, fallbackMsg);
+        }
+
+        function fallbackCopy(text, successMsg, fallbackMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast(fallbackMsg || 'Copy manually from the summary.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        async function handoffToInstagram(text, channel = 'ig_dm_handoff') {
+            copyToClipboard(
+                text,
+                `Copied for @${APP_CONFIG.hostHandle}—opening IG DM! 📸`,
+                `Opening IG DM for @${APP_CONFIG.hostHandle} 📸`
+            );
+            openExternal(Links.instagramDm(APP_CONFIG.hostHandle));
+            const hookResult = await postJsonWithTimeout(APP_CONFIG.notifyWebhookUrl, {
+                event: channel,
+                from: APP_CONFIG.bestieHandle,
+                to: APP_CONFIG.hostHandle,
+                text,
+                sentAt: Date.now()
+            });
+            if (hookResult && !hookResult.skipped && !hookResult.ok) {
+                showToast('Webhook relay failed—copied text is ready to paste in IG.');
+            }
+        }
+
+        async function postJsonWithTimeout(url, payload) {
+            if (!url) return { ok: false, skipped: true };
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), APP_CONFIG.requestTimeoutMs);
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(payload),
+                    signal: controller.signal
+                });
+                return { ok: res.ok, status: res.status };
+            } catch (err) {
+                console.warn('Notify webhook failed:', err);
+                return { ok: false, error: err };
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        document.querySelectorAll('[data-link-type]').forEach((anchor) => {
+            const type = anchor.getAttribute('data-link-type');
+            if (type === 'ig-dm') anchor.href = Links.instagramDm(APP_CONFIG.hostHandle);
+            if (type === 'ig-profile') anchor.href = Links.instagramProfile(APP_CONFIG.hostHandle);
+            if (type === 'ig-bestie') anchor.href = Links.instagramProfile(APP_CONFIG.bestieHandle);
+        });
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'bestie-apology-app';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isCloudReady = false;
+        let isHostMode = false;
+        let lastMessageCount = 0;
+
+        const reactionCounts = {
+            'Fist Bump': 0,
+            'High Five': 0,
+            'Peace Coffee': 0
+        };
+
+        const syncBadge = document.getElementById('sync-status-badge');
+        const unreadBadge = document.getElementById('unread-badge');
+        const toastEl = document.getElementById('toast');
+        let toastTimer = null;
+
+        function showToast(msg) {
+            if (!toastEl) return;
+            toastEl.textContent = msg;
+            toastEl.classList.remove('opacity-0', 'translate-y-6');
+            toastEl.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove('opacity-100', 'translate-y-0');
+                toastEl.classList.add('opacity-0', 'translate-y-6');
+            }, 3000);
+        }
+
+        function setSyncBadge(text, ok = false) {
+            if (!syncBadge) return;
+            syncBadge.textContent = text;
+            syncBadge.className = ok
+                ? 'text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-200'
+                : 'text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white/5 border border-white/15 text-roseGold/80';
+        }
+
+        /* 1. LO-FI THEME LOOP */
+        let audioCtx = null;
+        let musicPlaying = false;
+        let musicTimer = null;
+        let stepIndex = 0;
+        const musicBtn = document.getElementById('music-toggle-btn');
+        const musicLabel = document.getElementById('music-label');
+        const eqIndicator = document.getElementById('eq-indicator');
+
+        const chords = [
+            [261.63, 329.63, 392.00, 493.88],
+            [220.00, 261.63, 329.63, 392.00],
+            [174.61, 220.00, 261.63, 349.23],
+            [196.00, 246.94, 293.66, 392.00],
+        ];
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (!Ctx) return null;
+                audioCtx = new Ctx();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playChime(freq, duration = 0.35, gainPeak = 0.045) {
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.03);
+        }
+
+        function playSparkleChord() {
+            [523.25, 659.25, 783.99, 987.77].forEach((f, i) => {
+                setTimeout(() => playChime(f, 0.45, 0.035), i * 65);
+            });
+        }
+
+        function playLofiStep() {
+            if (!musicPlaying) return;
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            const chord = chords[Math.floor(stepIndex / 4) % chords.length];
+            const note = chord[stepIndex % chord.length] * (stepIndex % 8 === 0 ? 0.5 : 1);
+            const now = ctx.currentTime;
+
+            const osc = ctx.createOscillator();
+            const filter = ctx.createBiquadFilter();
+            const gain = ctx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(note, now);
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(920, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.032, now + 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 1.2);
+            stepIndex++;
+        }
+
+        function updateMusicUI() {
+            if (musicPlaying) {
+                musicLabel.textContent = 'Mute Theme';
+                musicBtn.setAttribute('aria-pressed', 'true');
+                eqIndicator.classList.remove('eq-paused');
+            } else {
+                musicLabel.textContent = 'Unmute Theme';
+                musicBtn.setAttribute('aria-pressed', 'false');
+                eqIndicator.classList.add('eq-paused');
+            }
+        }
+
+        function toggleMusic() {
+            musicPlaying = !musicPlaying;
+            if (musicPlaying) {
+                ensureAudio();
+                playLofiStep();
+                clearInterval(musicTimer);
+                musicTimer = setInterval(playLofiStep, 680);
+                showToast('Theme loop unmuted 🎵');
+            } else {
+                clearInterval(musicTimer);
+                showToast('Theme loop muted 🔇');
+            }
+            updateMusicUI();
+        }
+
+        musicBtn.addEventListener('click', toggleMusic);
+
+        /* 2. BACKGROUND BOKEH & BURST FX CANVASES */
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        const fxCanvas = document.getElementById('fx-canvas');
+        const fxCtx = fxCanvas.getContext('2d');
+        const particles = [];
+        const bursts = [];
+
+        function resizeCanvases() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            [bgCanvas, fxCanvas].forEach((canvas) => {
+                canvas.width = Math.floor(window.innerWidth * dpr);
+                canvas.height = Math.floor(window.innerHeight * dpr);
+                const ctx = canvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            });
+        }
+
+        function initBg() {
+            particles.length = 0;
+            const count = Math.min(36, Math.floor(window.innerWidth / 34));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * window.innerWidth,
+                    y: Math.random() * window.innerHeight,
+                    r: 1.5 + Math.random() * 3.2,
+                    vy: 0.25 + Math.random() * 0.65,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    alpha: 0.2 + Math.random() * 0.55,
+                    color: i % 3 === 0 ? '#F5D08A' : (i % 2 === 0 ? '#F4B8C4' : '#B99AFF')
+                });
+            }
+        }
+
+        function launchBurst(x, y, count = 28) {
+            const palette = ['#F5D08A', '#FFBE73', '#F4B8C4', '#B99AFF', '#FFF8FA'];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                const speed = 2 + Math.random() * 6;
+                bursts.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.5,
+                    size: 3 + Math.random() * 4.5,
+                    life: 1,
+                    decay: 0.018 + Math.random() * 0.02,
+                    color: palette[i % palette.length]
+                });
+            }
+        }
+
+        function animateBg() {
+            bgCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            for (const p of particles) {
+                p.y -= p.vy;
+                p.x += p.vx;
+                if (p.y < -10) {
+                    p.y = window.innerHeight + 10;
+                    p.x = Math.random() * window.innerWidth;
+                }
+                bgCtx.globalAlpha = p.alpha;
+                bgCtx.fillStyle = p.color;
+                bgCtx.beginPath();
+                bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                bgCtx.fill();
+            }
+
+            fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            for (let i = bursts.length - 1; i >= 0; i--) {
+                const b = bursts[i];
+                b.x += b.vx;
+                b.y += b.vy;
+                b.vy += 0.14;
+                b.life -= b.decay;
+                if (b.life <= 0) {
+                    bursts.splice(i, 1);
+                    continue;
+                }
+                fxCtx.globalAlpha = Math.max(0, b.life);
+                fxCtx.fillStyle = b.color;
+                fxCtx.beginPath();
+                fxCtx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
+                fxCtx.fill();
+            }
+            bgCtx.globalAlpha = 1;
+            fxCtx.globalAlpha = 1;
+            requestAnimationFrame(animateBg);
+        }
+
+        /* 3. WAX-SEAL LETTER TOGGLE */
+        const sealBtn = document.getElementById('seal-toggle-btn');
+        const sealBtnText = document.getElementById('seal-btn-text');
+        const letterContent = document.getElementById('letter-content');
+        sealBtn.addEventListener('click', () => {
+            const isHidden = letterContent.classList.contains('hidden');
+            letterContent.classList.toggle('hidden');
+            sealBtn.setAttribute('aria-expanded', String(isHidden));
+            sealBtnText.textContent = isHidden ? 'Close Envelope' : 'Open Envelope';
+            if (isHidden) {
+                playSparkleChord();
+                const rect = sealBtn.getBoundingClientRect();
+                launchBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+            }
+        });
+
+        /* 4. 3D FLIP CARDS */
+        document.querySelectorAll('.flip-card').forEach((card) => {
+            const toggleFlip = () => {
+                card.classList.toggle('flipped');
+                playChime(523.25, 0.2, 0.03);
+            };
+            card.addEventListener('click', toggleFlip);
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleFlip();
+                }
+            });
+        });
+
+        /* 5. HOLD-TO-SEAL BESTIE PACT RING */
+        const pactBtn = document.getElementById('pact-hold-btn');
+        const pactRing = document.getElementById('pact-ring');
+        const pactLabel = document.getElementById('pact-label');
+        const pactStatus = document.getElementById('pact-status');
+        const circumference = 2 * Math.PI * 42;
+        let holdStart = 0;
+        let holdRaf = null;
+        let pactSealed = false;
+
+        function stopHold() {
+            cancelAnimationFrame(holdRaf);
+            if (!pactSealed) {
+                pactRing.style.strokeDashoffset = circumference;
+                pactLabel.textContent = 'HOLD';
+            }
+        }
+
+        function tickHold() {
+            const elapsed = performance.now() - holdStart;
+            const progress = Math.min(1, elapsed / 2000);
+            pactRing.style.strokeDashoffset = circumference * (1 - progress);
+            pactLabel.textContent = `${Math.round(progress * 100)}%`;
+            if (progress >= 1) {
+                pactSealed = true;
+                pactLabel.textContent = 'SEALED ✓';
+                pactStatus.textContent = 'Bestie truce locked in! Zero work talk allowed.';
+                playSparkleChord();
+                const rect = pactBtn.getBoundingClientRect();
+                launchBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 48);
+                showToast('Bestie Pact Sealed! 🤝✨');
+                return;
+            }
+            holdRaf = requestAnimationFrame(tickHold);
+        }
+
+        pactBtn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            pactSealed = false;
+            holdStart = performance.now();
+            cancelAnimationFrame(holdRaf);
+            tickHold();
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => pactBtn.addEventListener(ev, stopHold));
+
+        /* 6. FORGIVENESS METER */
+        const slider = document.getElementById('forgiveness-slider');
+        const meterVal = document.getElementById('meter-value');
+        const meterCaption = document.getElementById('meter-caption');
+        const forgiveYesBtn = document.getElementById('forgive-yes-btn');
+        const stillMadBtn = document.getElementById('still-mad-btn');
+
+        function updateMeter(val) {
+            meterVal.textContent = `${val}%`;
+            if (val < 30) meterCaption.textContent = 'Still warming up—totally fair after last evening.';
+            else if (val < 70) meterCaption.textContent = 'Getting warmer! Extra dessert might finish the job.';
+            else if (val < 100) meterCaption.textContent = 'Almost back to full bestie mode!';
+            else meterCaption.textContent = '100% Bestie Forgiveness Unlocked! 🎉';
+        }
+
+        slider.addEventListener('input', (e) => updateMeter(Number(e.target.value)));
+        forgiveYesBtn.addEventListener('click', () => {
+            slider.value = 100;
+            updateMeter(100);
+            playSparkleChord();
+            launchBurst(window.innerWidth / 2, window.innerHeight / 2, 55);
+            showToast('Bestie forgiveness unlocked! Now pick your pass below 🎟️');
+        });
+        stillMadBtn.addEventListener('mouseenter', () => {
+            const rect = stillMadBtn.getBoundingClientRect();
+            const pad = 16;
+            const rawDx = (Math.random() - 0.5) * 140;
+            const rawDy = (Math.random() - 0.5) * 50;
+            const dx = Math.max(pad - rect.left, Math.min(window.innerWidth - pad - rect.right, rawDx));
+            const dy = Math.max(pad - rect.top, Math.min(window.innerHeight - pad - rect.bottom, rawDy));
+            stillMadBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+        });
+        stillMadBtn.addEventListener('focus', () => {
+            stillMadBtn.style.transform = 'translate(0px, 0px)';
+        });
+        stillMadBtn.addEventListener('click', () => {
+            stillMadBtn.style.transform = 'translate(0px, 0px)';
+            showToast('Fair enough—extra snacks added to the pass 🍕');
+        });
+
+        /* 7. REACTIONS */
+        document.querySelectorAll('.reaction-btn').forEach(btn => {
+            const label = btn.querySelector('.text-sm')?.textContent?.trim() || 'Fist Bump';
+            const countEl = btn.querySelector('.reaction-count');
+            btn.dataset.label = label;
+            btn.addEventListener('click', async () => {
+                reactionCounts[label] = (reactionCounts[label] || 0) + 1;
+                if (countEl) countEl.textContent = reactionCounts[label];
+                const rect = btn.getBoundingClientRect();
+                launchBurst(rect.left + rect.width / 2, rect.top + 10, 24);
+                playChime(587.33 + Math.random() * 140, 0.32, 0.05);
+                showToast(btn.getAttribute('data-msg'));
+
+                if (isCloudReady && currentUser && db) {
+                    try {
+                        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'bestie_state', 'reactions');
+                        await setDoc(ref, { ...reactionCounts, updatedAt: Date.now() }, { merge: true });
+                    } catch (err) {
+                        console.warn('Reaction sync skipped:', err);
+                    }
+                }
+            });
+        });
+
+        /* 8. COUPONS */
+        const redeemedCoupons = {};
+        document.querySelectorAll('.coupon-card').forEach((card, idx) => {
+            const couponId = `coupon_${idx + 1}`;
+            card.dataset.couponId = couponId;
+            card.addEventListener('click', async () => {
+                if (card.classList.contains('redeemed')) {
+                    showToast('Already redeemed—you know I’m honoring this! ☕');
+                    return;
+                }
+                const ts = new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+                redeemedCoupons[couponId] = ts;
+                card.classList.add('redeemed');
+                const rect = card.getBoundingClientRect();
+                launchBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 36);
+                playSparkleChord();
+                showToast(`Bestie Coupon Redeemed (${ts})! 🎟️`);
+
+                if (isCloudReady && currentUser && db) {
+                    try {
+                        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'bestie_state', 'coupons');
+                        await setDoc(ref, { [couponId]: ts }, { merge: true });
+                    } catch (err) {
+                        console.warn('Coupon sync skipped:', err);
+                    }
+                }
+            });
+        });
+
+        /* 9. HANGOUT PASS & SIGNATURE PAD */
+        const state = {
+            activity: 'Evening Street Food Walk 🌮',
+            time: 'This Evening (5:30 PM)',
+            treatOnMe: true,
+            note: ''
+        };
+
+        const treatCheckbox = document.getElementById('treat-checkbox');
+        const passTreatStatus = document.getElementById('pass-treat-status');
+        const bestieNoteInput = document.getElementById('bestie-note-input');
+        const passNote = document.getElementById('pass-note');
+        const passStatus = document.getElementById('pass-status');
+
+        function setActivePill(selector, activeBtn) {
+            document.querySelectorAll(selector).forEach((b) => {
+                b.className = b.className.replace(/bg-goldSoft text-\[#1A0B1E\]/g, 'bg-white/10 text-pearl border border-white/15');
+            });
+            if (!activeBtn) return;
+            activeBtn.className = activeBtn.className.replace(/bg-white\/10 text-pearl border border-white\/15/g, 'bg-goldSoft text-[#1A0B1E]');
+        }
+
+        function syncPillByAttr(selector, attr, value) {
+            const match = Array.from(document.querySelectorAll(selector)).find((b) => b.dataset[attr] === value);
+            if (match) setActivePill(selector, match);
+        }
+
+        document.querySelectorAll('.activity-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                state.activity = btn.dataset.activity;
+                document.getElementById('pass-activity').textContent = state.activity;
+                setActivePill('.activity-btn', btn);
+                refreshPassCodes();
+            });
+        });
+
+        document.querySelectorAll('.time-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                state.time = btn.dataset.time;
+                document.getElementById('pass-time').textContent = state.time;
+                setActivePill('.time-btn', btn);
+                refreshPassCodes();
+            });
+        });
+
+        treatCheckbox.addEventListener('change', () => {
+            state.treatOnMe = treatCheckbox.checked;
+            passTreatStatus.textContent = state.treatOnMe ? 'Food Treat on Me ✓' : 'Going Dutch (Optional)';
+            refreshPassCodes();
+        });
+
+        bestieNoteInput.addEventListener('input', () => {
+            state.note = bestieNoteInput.value.trim();
+            passNote.textContent = state.note
+                ? `“${state.note}”`
+                : '“Laptop closed, phone on silent, zero work talk allowed.”';
+            refreshPassCodes();
+        });
+
+        const sigCanvas = document.getElementById('sig-canvas');
+        const sigCtx = sigCanvas.getContext('2d');
+        let drawing = false;
+        let hasSignature = false;
+        let lastSignatureDataUrl = '';
+
+        function isValidPngDataUrl(dataUrl) {
+            return typeof dataUrl === 'string' && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(dataUrl);
+        }
+
+        function resizeSigCanvas() {
+            const rect = sigCanvas.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            sigCanvas.width = Math.max(1, Math.floor((rect.width || 300) * dpr));
+            sigCanvas.height = Math.max(1, Math.floor((rect.height || 96) * dpr));
+            sigCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            sigCtx.lineCap = 'round';
+            sigCtx.lineJoin = 'round';
+            sigCtx.strokeStyle = '#F5D08A';
+            sigCtx.lineWidth = 2.4;
+            if (hasSignature && isValidPngDataUrl(lastSignatureDataUrl)) {
+                restoreSignature(lastSignatureDataUrl);
+            }
+        }
+
+        function getSigPoint(e) {
+            const rect = sigCanvas.getBoundingClientRect();
+            return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        }
+
+        sigCanvas.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            drawing = true;
+            hasSignature = true;
+            const pt = getSigPoint(e);
+            sigCtx.beginPath();
+            sigCtx.moveTo(pt.x, pt.y);
+        });
+        sigCanvas.addEventListener('pointermove', (e) => {
+            if (!drawing) return;
+            const pt = getSigPoint(e);
+            sigCtx.lineTo(pt.x, pt.y);
+            sigCtx.stroke();
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => {
+            sigCanvas.addEventListener(ev, () => {
+                if (drawing && hasSignature) {
+                    lastSignatureDataUrl = sigCanvas.toDataURL('image/png');
+                    refreshPassCodes();
+                }
+                drawing = false;
+            });
+        });
+
+        document.getElementById('clear-sig-btn').addEventListener('click', () => {
+            sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+            hasSignature = false;
+            lastSignatureDataUrl = '';
+            passStatus.textContent = "Status: Awaiting Cutie Madam's Signature";
+            passStatus.classList.remove('text-amberWarm');
+            refreshPassCodes();
+        });
+
+        function restoreSignature(dataUrl) {
+            if (!isValidPngDataUrl(dataUrl)) return;
+            lastSignatureDataUrl = dataUrl;
+            const img = new Image();
+            img.onload = () => {
+                sigCtx.save();
+                sigCtx.setTransform(1, 0, 0, 1, 0, 0);
+                sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+                sigCtx.drawImage(img, 0, 0, sigCanvas.width, sigCanvas.height);
+                sigCtx.restore();
+                hasSignature = true;
+                refreshPassCodes();
+            };
+            img.src = dataUrl;
+        }
+
+        function buildPassSummary() {
+            return [
+                '🎟️ OFFICIAL BESTIE HANGOUT PASS (#BESTIE-2026-VIP)',
+                `For: Cutie Madam (@${APP_CONFIG.bestieHandle})`,
+                `From: @${APP_CONFIG.hostHandle}`,
+                `Activity: ${state.activity}`,
+                `Time: ${state.time}`,
+                `Treat: ${state.treatOnMe ? 'Food Treat on Me! 🍕' : 'Standard Hangout'}`,
+                hasSignature ? 'Status: Signed & Approved ✅' : 'Status: Ready to Lock In',
+                state.note ? `Note: ${state.note}` : 'Note: Laptop closed, zero work talk!'
+            ].join('\n');
+        }
+
+        function hashString(str) {
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return h | 0;
+        }
+
+        function buildPassPayload() {
+            const sigFlag = hasSignature ? 'SIGNED' : 'UNSIGNED';
+            const treatFlag = state.treatOnMe ? 'TREAT:ON_ME' : 'TREAT:DUTCH';
+            const code = `BESTIE2026|${APP_CONFIG.hostHandle}|${APP_CONFIG.bestieHandle}|${state.time}|${treatFlag}|${sigFlag}|${state.activity}`;
+            return {
+                code,
+                shortId: `BST-${Math.abs(hashString(code)).toString(36).toUpperCase().slice(0, 6)}`,
+                verifyUrl: `${window.location.origin}${window.location.pathname}#pass-section`
+            };
+        }
+
+        function renderPassQR(payloadText) {
+            const canvas = document.getElementById('qr-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const size = 25;
+            const matrix = Array.from({ length: size }, () => Array(size).fill(0));
+            const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+            function drawFinder(r0, c0) {
+                for (let r = -1; r <= 7; r++) {
+                    for (let c = -1; c <= 7; c++) {
+                        const rr = r0 + r;
+                        const cc = c0 + c;
+                        if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                        reserved[rr][cc] = true;
+                        const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+                        const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+                        const isCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                        matrix[rr][cc] = inBox && (isBorder || isCenter) ? 1 : 0;
+                    }
+                }
+            }
+
+            drawFinder(0, 0);
+            drawFinder(0, size - 7);
+            drawFinder(size - 7, 0);
+
+            for (let i = 8; i < size - 8; i++) {
+                reserved[6][i] = reserved[i][6] = true;
+                matrix[6][i] = matrix[i][6] = i % 2 === 0 ? 1 : 0;
+            }
+
+            for (let r = 10; r <= 14; r++) {
+                for (let c = 10; c <= 14; c++) {
+                    reserved[r][c] = true;
+                    const edge = r === 10 || r === 14 || c === 10 || c === 14;
+                    const center = r === 12 && c === 12;
+                    matrix[r][c] = edge || center ? 1 : 0;
+                }
+            }
+
+            const bytes = new TextEncoder().encode(payloadText);
+            let bitIdx = 0;
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (reserved[r][c]) continue;
+                    const byteVal = bytes[Math.floor(bitIdx / 8) % bytes.length];
+                    const bit = (byteVal >> (7 - (bitIdx % 8))) & 1;
+                    const mask = (r + c) % 2 === 0 ? 1 : 0;
+                    matrix[r][c] = bit ^ mask;
+                    bitIdx++;
+                }
+            }
+
+            const cell = canvas.width / size;
+            ctx.fillStyle = '#FFF8FA';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#14081A';
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (matrix[r][c]) {
+                        ctx.fillRect(Math.floor(c * cell), Math.floor(r * cell), Math.ceil(cell), Math.ceil(cell));
+                    }
+                }
+            }
+        }
+
+        function renderPassBarcode(text) {
+            const canvas = document.getElementById('barcode-canvas');
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = Math.max(160, Math.floor((rect.width || 192) * dpr));
+            const h = Math.max(28, Math.floor((rect.height || 32) * dpr));
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, w, h);
+
+            const patterns = [
+                '212222', '222122', '222221', '121223', '121322', '131222', '122213', '122312',
+                '132212', '221213', '221312', '231212', '112232', '122132', '122231', '113222'
+            ];
+            const clean = String(text || 'BESTIE2026').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 18) || 'BESTIE2026';
+            const codes = [10];
+            let checksum = 10;
+            for (let i = 0; i < clean.length; i++) {
+                const idx = clean.charCodeAt(i) % patterns.length;
+                codes.push(idx);
+                checksum += idx * (i + 1);
+            }
+            codes.push(checksum % patterns.length);
+            codes.push(11);
+
+            const modules = [];
+            codes.forEach((codeIdx) => {
+                const pat = patterns[codeIdx % patterns.length];
+                for (let i = 0; i < pat.length; i++) {
+                    const width = Number(pat[i]);
+                    const isBar = i % 2 === 0;
+                    for (let k = 0; k < width; k++) modules.push(isBar ? 1 : 0);
+                }
+            });
+
+            const pad = Math.floor(w * 0.04);
+            const unit = (w - pad * 2) / modules.length;
+            let x = pad;
+            for (let i = 0; i < modules.length; i++) {
+                if (modules[i]) {
+                    ctx.fillStyle = i % 7 === 0 ? '#F5D08A' : '#FFF8FA';
+                    ctx.fillRect(x, 2, Math.max(1, unit * 0.96), h - 4);
+                }
+                x += unit;
+            }
+        }
+
+        function refreshPassCodes(statusText) {
+            const payload = buildPassPayload();
+            renderPassQR(payload.code);
+            renderPassBarcode(payload.shortId);
+            const labelEl = document.getElementById('pass-code-label');
+            const pillEl = document.getElementById('pass-verify-pill');
+            const payloadEl = document.getElementById('code-payload-text');
+            if (labelEl) labelEl.textContent = `PASS #${payload.shortId}`;
+            if (pillEl) {
+                const approved = Boolean(statusText || hasSignature);
+                pillEl.textContent = approved ? 'Verified ✓' : 'Pending';
+                pillEl.className = approved
+                    ? 'text-[9px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200'
+                    : 'text-[9px] font-semibold px-2 py-0.5 rounded-full bg-white/10 border border-goldSoft/30 text-roseGold';
+            }
+            if (payloadEl) {
+                payloadEl.textContent = `${payload.code}\nVerify: ${payload.verifyUrl}\n\n${buildPassSummary()}`;
+            }
+        }
+
+        const codeInspector = document.getElementById('code-inspector');
+        document.getElementById('qr-inspect-btn')?.addEventListener('click', () => {
+            refreshPassCodes();
+            codeInspector?.classList.toggle('hidden');
+            showToast('QR & barcode payload updated');
+        });
+        document.getElementById('close-inspector-btn')?.addEventListener('click', () => {
+            codeInspector?.classList.add('hidden');
+        });
+
+        document.getElementById('approve-pass-btn').addEventListener('click', async () => {
+            const approvedAt = new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+            const sigData = hasSignature ? sigCanvas.toDataURL('image/png') : '';
+            lastSignatureDataUrl = sigData;
+            passStatus.textContent = `Status: APPROVED & Saved ✅ (${approvedAt})`;
+            passStatus.classList.add('text-amberWarm');
+            document.getElementById('pass-saved-at').textContent = `Locked in on ${approvedAt}. Tap WhatsApp or Copy + IG DM to notify me!`;
+            refreshPassCodes(approvedAt);
+
+            const payload = {
+                event: 'hangout_pass_approved',
+                from: APP_CONFIG.bestieHandle,
+                to: APP_CONFIG.hostHandle,
+                activity: state.activity,
+                time: state.time,
+                treatOnMe: state.treatOnMe,
+                note: state.note,
+                hasSignature,
+                approvedAt,
+                updatedAt: Date.now()
+            };
+
+            if (isCloudReady && currentUser && db) {
+                try {
+                    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'bestie_state', 'hangout_pass');
+                    await setDoc(ref, { ...payload, signature: sigData, status: 'APPROVED' });
+                    showToast('Official Bestie Pass saved! ✅');
+                } catch (err) {
+                    console.warn('Pass save failed:', err);
+                    showToast('Saved locally! Tap Send via WhatsApp or IG DM 📸');
+                }
+            } else {
+                showToast('Pass approved! Tap WhatsApp or Copy + IG DM 📸');
+            }
+
+            const hookResult = await postJsonWithTimeout(APP_CONFIG.notifyWebhookUrl, { ...payload, summary: buildPassSummary() });
+            if (hookResult && !hookResult.skipped && !hookResult.ok) {
+                showToast('Webhook alert failed—use Send via WhatsApp or IG DM.');
+            }
+            launchBurst(window.innerWidth / 2, window.innerHeight * 0.65, 65);
+            playSparkleChord();
+        });
+
+        document.getElementById('save-pass-btn').addEventListener('click', () => {
+            copyToClipboard(
+                buildPassSummary(),
+                'Hangout plan copied! Paste it in chat 📋',
+                'Pass ready! Take a screenshot & send it back 📸'
+            );
+        });
+
+        document.getElementById('whatsapp-pass-btn').addEventListener('click', () => {
+            openExternal(Links.whatsapp(buildPassSummary()), 'Opening WhatsApp with your hangout pass 💬');
+        });
+
+        document.getElementById('ig-pass-btn').addEventListener('click', () => {
+            handoffToInstagram(buildPassSummary(), 'hangout_pass_ig_handoff');
+        });
+
+        /* 10. LIVE TWO-WAY MESSAGE & REPLY BOX */
+        const chatFeed = document.getElementById('chat-feed');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const senderBadge = document.getElementById('sender-badge');
+        const hostModeBtn = document.getElementById('host-mode-btn');
+        const hostPinDrawer = document.getElementById('host-pin-drawer');
+        const hostPinInput = document.getElementById('host-pin-input');
+        const localMessages = [];
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function renderMessages(messages) {
+            if (!messages.length) {
+                chatFeed.innerHTML = `<p class="text-xs text-roseGold/65 text-center py-6">No messages yet. Drop a note, a roast, or your snack demand below!</p>`;
+                return;
+            }
+            chatFeed.innerHTML = messages.map(m => {
+                const isBestie = m.sender === 'bestie';
+                const timeStr = m.createdAt
+                    ? new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    : '';
+                return `
+                    <div class="flex ${isBestie ? 'justify-end' : 'justify-start'}">
+                        <div class="max-w-[82%] rounded-2xl px-4 py-2.5 border ${isBestie
+                            ? 'bg-gradient-to-br from-goldSoft/20 to-amberWarm/10 border-goldSoft/45 text-pearl'
+                            : 'bg-white/10 border-violetSoft/40 text-pearl'}">
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <span class="text-[10px] font-bold uppercase tracking-wider ${isBestie ? 'text-goldSoft' : 'text-violetSoft'}">
+                                    ${isBestie ? 'Your Bestie' : 'Cutie Madam'}
+                                </span>
+                                <span class="text-[9px] text-roseGold/60">${timeStr}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm leading-relaxed break-words">${escapeHtml(m.text || '')}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            chatFeed.scrollTop = chatFeed.scrollHeight;
+        }
+
+        function clearUnreadBadge() {
+            unreadBadge.classList.add('hidden');
+        }
+        chatFeed.addEventListener('scroll', clearUnreadBadge, { passive: true });
+        chatInput.addEventListener('focus', clearUnreadBadge);
+
+        hostModeBtn.addEventListener('click', () => {
+            if (isHostMode) {
+                isHostMode = false;
+                hostModeBtn.textContent = '🔒 Host / Reply Mode';
+                hostModeBtn.setAttribute('aria-pressed', 'false');
+                senderBadge.textContent = 'Posting as Cutie Madam';
+                showToast('Switched back to Cutie Madam view');
+                return;
+            }
+            hostPinDrawer.classList.toggle('hidden');
+            hostPinInput.focus();
+        });
+
+        document.getElementById('host-pin-cancel').addEventListener('click', () => {
+            hostPinDrawer.classList.add('hidden');
+            hostPinInput.value = '';
+        });
+
+        document.getElementById('host-pin-confirm').addEventListener('click', () => {
+            if (hostPinInput.value.trim() === APP_CONFIG.hostPin) {
+                isHostMode = true;
+                hostModeBtn.setAttribute('aria-pressed', 'true');
+                hostPinDrawer.classList.add('hidden');
+                hostPinInput.value = '';
+                hostModeBtn.textContent = '🔓 Exit Host Mode';
+                senderBadge.textContent = 'Replying as Your Bestie';
+                showToast('Host / Reply Mode unlocked!');
+            } else {
+                showToast('Wrong PIN! Hint: default is 1234');
+            }
+        });
+
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            const message = {
+                text,
+                sender: isHostMode ? 'bestie' : 'cutie',
+                fromHandle: isHostMode ? APP_CONFIG.hostHandle : APP_CONFIG.bestieHandle,
+                toHandle: isHostMode ? APP_CONFIG.bestieHandle : APP_CONFIG.hostHandle,
+                createdAt: Date.now()
+            };
+
+            chatInput.value = '';
+            playChime(659.25, 0.22, 0.04);
+
+            if (isCloudReady && currentUser && db) {
+                try {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'bestie_messages'), message);
+                    showToast('Message sent! ✨');
+                } catch (err) {
+                    console.warn('Message send failed, saving locally:', err);
+                    localMessages.push(message);
+                    renderMessages(localMessages);
+                    showToast('Saved locally (offline)');
+                }
+            } else {
+                localMessages.push(message);
+                renderMessages(localMessages);
+                showToast('Saved locally! Use Ping WA or Notify IG 📸');
+            }
+
+            clearUnreadBadge();
+            postJsonWithTimeout(APP_CONFIG.notifyWebhookUrl, { event: 'bestie_message', ...message }).then((hookResult) => {
+                if (hookResult && !hookResult.skipped && !hookResult.ok) {
+                    showToast('Webhook alert failed—use Ping WA or Notify IG.');
+                }
+            });
+        });
+
+        document.getElementById('chat-wa-btn').addEventListener('click', () => {
+            const text = chatInput.value.trim() || `Hey @${APP_CONFIG.hostHandle}, I just checked your apology site!`;
+            const body = `From @${APP_CONFIG.bestieHandle} to @${APP_CONFIG.hostHandle}: ${text}`;
+            openExternal(Links.whatsapp(body), `Opening WhatsApp to ping @${APP_CONFIG.hostHandle} 💬`);
+        });
+
+        document.getElementById('chat-ig-btn').addEventListener('click', () => {
+            const text = chatInput.value.trim() || `Hey @${APP_CONFIG.hostHandle}, I just checked your apology site!`;
+            const body = `From @${APP_CONFIG.bestieHandle} to @${APP_CONFIG.hostHandle}: ${text}`;
+            handoffToInstagram(body, 'bestie_message_ig_handoff');
+        });
+
+        /* 11. FIREBASE INIT, AUTH & REAL-TIME LISTENERS */
+        async function initFirebaseSync() {
+            if (typeof __firebase_config === 'undefined') {
+                setSyncBadge('Local Mode (Offline Ready)');
+                return;
+            }
+            try {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+                if (!currentUser) return;
+                isCloudReady = true;
+                setSyncBadge('Live Sync On ●', true);
+
+                onSnapshot(
+                    doc(db, 'artifacts', appId, 'public', 'data', 'bestie_state', 'reactions'),
+                    (snap) => {
+                        if (!snap.exists()) return;
+                        const data = snap.data();
+                        document.querySelectorAll('.reaction-btn').forEach(btn => {
+                            const label = btn.dataset.label;
+                            if (typeof data[label] === 'number') {
+                                reactionCounts[label] = data[label];
+                                const el = btn.querySelector('.reaction-count');
+                                if (el) el.textContent = data[label];
+                            }
+                        });
+                    },
+                    (err) => console.warn('Reactions listener error:', err)
+                );
+
+                onSnapshot(
+                    doc(db, 'artifacts', appId, 'public', 'data', 'bestie_state', 'coupons'),
+                    (snap) => {
+                        if (!snap.exists()) return;
+                        const data = snap.data();
+                        document.querySelectorAll('.coupon-card').forEach(card => {
+                            const id = card.dataset.couponId;
+                            if (data[id]) {
+                                redeemedCoupons[id] = data[id];
+                                card.classList.add('redeemed');
+                            }
+                        });
+                    },
+                    (err) => console.warn('Coupons listener error:', err)
+                );
+
+                onSnapshot(
+                    doc(db, 'artifacts', appId, 'public', 'data', 'bestie_state', 'hangout_pass'),
+                    (snap) => {
+                        if (!snap.exists()) return;
+                        const d = snap.data();
+                        if (d.activity) {
+                            state.activity = d.activity;
+                            document.getElementById('pass-activity').textContent = d.activity;
+                            syncPillByAttr('.activity-btn', 'activity', d.activity);
+                        }
+                        if (d.time) {
+                            state.time = d.time;
+                            document.getElementById('pass-time').textContent = d.time;
+                            syncPillByAttr('.time-btn', 'time', d.time);
+                        }
+                        if (typeof d.treatOnMe === 'boolean') {
+                            state.treatOnMe = d.treatOnMe;
+                            treatCheckbox.checked = d.treatOnMe;
+                            passTreatStatus.textContent = d.treatOnMe ? 'Food Treat on Me ✓' : 'Going Dutch (Optional)';
+                        }
+                        if (typeof d.note === 'string') {
+                            state.note = d.note;
+                            bestieNoteInput.value = d.note;
+                            passNote.textContent = d.note
+                                ? `“${d.note}”`
+                                : '“Laptop closed, phone on silent, zero work talk allowed.”';
+                        }
+                        if (d.status === 'APPROVED') {
+                            passStatus.textContent = `Status: APPROVED & Saved ✅ (${d.approvedAt || ''})`;
+                            passStatus.classList.add('text-amberWarm');
+                        }
+                        if (d.signature) {
+                            restoreSignature(d.signature);
+                        }
+                        refreshPassCodes(d.status === 'APPROVED' ? (d.approvedAt || 'APPROVED') : '');
+                    },
+                    (err) => console.warn('Pass listener error:', err)
+                );
+
+                onSnapshot(
+                    collection(db, 'artifacts', appId, 'public', 'data', 'bestie_messages'),
+                    (snap) => {
+                        const msgs = [];
+                        snap.forEach(docSnap => msgs.push({ id: docSnap.id, ...docSnap.data() }));
+                        msgs.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                        if (lastMessageCount > 0 && msgs.length > lastMessageCount) {
+                            unreadBadge.classList.remove('hidden');
+                            playChime(783.99, 0.25, 0.04);
+                            showToast('New message in the Bestie Thread! 💬');
+                        }
+                        lastMessageCount = msgs.length;
+                        renderMessages(msgs);
+                    },
+                    (err) => console.warn('Messages listener error:', err)
+                );
+            } catch (err) {
+                console.warn('Cloud sync unavailable, running in local mode:', err);
+                setSyncBadge('Local Mode (Offline Ready)');
+            }
+        }
+
+        /* 12. INIT & RESIZE HANDLERS */
+        window.addEventListener('resize', () => {
+            resizeCanvases();
+            resizeSigCanvas();
+            refreshPassCodes();
+        });
+
+        window.onload = () => {
+            resizeCanvases();
+            resizeSigCanvas();
+            refreshPassCodes();
+            initBg();
+            animateBg();
+            updateMusicUI();
+            initFirebaseSync();
+        };
+    </script>
+</body>
+</html>
